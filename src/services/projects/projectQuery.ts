@@ -3,7 +3,7 @@ import type { Project } from "@/lib/types/project";
 
 const getProjects = async (): Promise<Project[]> => {
   const { data, error } = await supabase
-    .from("projects")
+    .from("posts")
     .select("*")
     .order("created_at", { ascending: false });
 
@@ -16,7 +16,7 @@ const getProjects = async (): Promise<Project[]> => {
 
 const getProject = async (slug: string): Promise<Project | null> => {
   const { data, error } = await supabase
-    .from("projects")
+    .from("posts")
     .select("*")
     .eq("slug", slug)
     .single();
